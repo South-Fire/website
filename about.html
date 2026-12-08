@@ -8,7 +8,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon/favicon-16x16.png">
     <link rel="manifest" href="./assets/favicon/site.webmanifest">
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@400;700&family=Playfair+Display&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&display=swap" rel="stylesheet">
     <!-- Font Awesome for official Instagram & Facebook logos -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simplelightbox@2.10.3/dist/simple-lightbox.min.css">
@@ -34,8 +34,8 @@
 <!-- Navigation -->
 <nav class="navbar">
     <div class="logo">
-        <img loading="lazy" src="./assets/img/logo.jpg" alt="South Fire Logo">
-        <span class="south">SOUTH</span><span class="fire">&nbsp;FIRE</span>
+        <img loading="lazy" src="./assets/img/logo.jpg" alt="South Fire Logo" width="150" height="150">
+        <span class="logo-tagline">Events crafted with fire</span>
     </div>
     <div class="nav-links">
         <div class="nav-menu">
@@ -62,7 +62,7 @@
             <p>At South Fire, we specialize in live-fire cooking — bold flavours and a deep, meaningful experience to the table. For us, cooking is more than preparing food. It's about sharing who we are. Every dish carries a story, a memory, a piece of our journey.</p>
             <p>Some of those stories come from the places we've been, the people we've cooked for, the fires we've sat beside. Others might remind you of your own — your family, your roots, your connection to food. Because food isn't just something we eat. It's a cultural event. A language. And we love sharing it with you.</p>
             <p>Built for weddings, celebrations, and corporate events — we bring the fire to you. Based in Victoria, BC, we travel wherever fire, food, and good people come together.</p>
-            <img loading="lazy" src="./assets/imgs/our-story.webp" alt="Our Story">
+            <img loading="lazy" src="./assets/imgs/our-story.webp" alt="Our Story" width="1352" height="888">
             <p class="photo-credit">Credit Elizabeth Nyland</p>
         </div>
         <div class="about-founders">
@@ -70,7 +70,7 @@
             <p>South Fire is run by Emily and Matias, a husband-and-wife team who share a deep love for bringing people together around great food and unforgettable moments. Emily’s background in hospitality and event planning—everything from intimate winemaker dinners to weddings—shines through in every detail of what we do.</p>
             <p>Matias grew up in Argentina, where his passion for cooking with fire started early, watching his abuelo tend the parrilla. That same spark fuels South Fire today. He built his culinary career working throughout South America, Asia, and Europe at Michelin-starred and top restaurants. His approach is rooted in tradition, but driven by creativity—every dish is made with care, and every fire is lit with intention.</p>
             <p>Together, we believe that food has the power to create connection, and we’re here to help you celebrate life’s moments with something truly special.</p>
-            <img loading="lazy" src="./assets/imgs/em-matias.webp" alt="Emily and Matias">
+            <img loading="lazy" src="./assets/imgs/em-matias.webp" alt="Emily and Matias" width="599" height="895">
             <p class="photo-credit">Credit Elizabeth Nyland</p>
         </div>
     </div>
@@ -122,51 +122,86 @@
 
 <script src="https://cdn.jsdelivr.net/npm/simplelightbox@2.10.3/dist/simple-lightbox.min.js"></script>
 <script>
-    // Hamburger Menu Toggle
     const hamburger = document.querySelector('.hamburger');
     const navMenu = document.querySelector('.nav-menu');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    hamburger.addEventListener('click', () => {
-        navMenu.classList.toggle('active');
-    });
+    if (hamburger && navMenu) {
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+    }
 
-    // Smooth scrolling for hash links
-    document.querySelectorAll('.nav-links a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-            e.preventDefault();
+    function scrollToElement(el, behavior) {
+        if (!el) return;
+        if (el.classList && el.classList.contains('section')) {
+            el.classList.add('visible');
+        }
+        const nav = document.querySelector('.navbar');
+        const headerHeight = nav ? nav.offsetHeight : 0;
+        document.documentElement.style.setProperty('--header-height', headerHeight + 'px');
+        const offset = headerHeight + 24;
+        let top = el.getBoundingClientRect().top + window.scrollY - offset;
+        if (el.id === 'contact') {
+            const available = window.innerHeight - offset;
+            if (el.offsetHeight <= available) {
+                top -= (available - el.offsetHeight) / 2;
+            }
+        }
+        window.scrollTo({ top: Math.max(0, top), behavior: behavior || (reduceMotion ? 'auto' : 'smooth') });
+    }
+
+    function syncNav() {
+        const nav = document.querySelector('.navbar');
+        if (!nav) return;
+        const overHero = !!document.querySelector('.hero') && window.scrollY < 40;
+        nav.classList.toggle('is-scrolled', !overHero);
+        document.documentElement.style.setProperty('--header-height', nav.offsetHeight + 'px');
+    }
+
+    syncNav();
+    window.addEventListener('scroll', syncNav, { passive: true });
+    window.addEventListener('resize', syncNav);
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
             const targetId = this.getAttribute('href').substring(1);
             const targetElement = document.getElementById(targetId);
-            if(targetElement) {
-                targetElement.scrollIntoView({ behavior: 'smooth' });
-            }
-            if (window.innerWidth <= 768) {
+            if (!targetElement) return;
+            e.preventDefault();
+            scrollToElement(targetElement);
+            history.pushState(null, '', '#' + targetId);
+            if (window.innerWidth <= 1100 && navMenu) {
                 navMenu.classList.remove('active');
             }
         });
     });
 
-    // Scroll Indicator Click Handler
+    function placeFromHash() {
+        const id = (location.hash || '').replace('#', '');
+        if (!id) return;
+        const el = document.getElementById(decodeURIComponent(id));
+        if (!el) return;
+        scrollToElement(el, 'auto');
+    }
+
+    window.addEventListener('load', placeFromHash);
+
     const scrollIndicator = document.querySelector('.scroll-indicator');
-    if(scrollIndicator) scrollIndicator.addEventListener('click', (e) => {
+    if (scrollIndicator) scrollIndicator.addEventListener('click', (e) => {
         e.preventDefault();
-        document.getElementById('about').scrollIntoView({ behavior: 'smooth' });
+        const about = document.getElementById('about');
+        if (about) scrollToElement(about);
     });
 
-    // Audio Toggle
     const audioToggle = document.querySelector('.audio-toggle');
     const heroVideo = document.getElementById('hero-video');
     let isAudioOn = false;
 
-    if(audioToggle) audioToggle.addEventListener('click', () => {
-        if (isAudioOn) {
-            heroVideo.muted = true;
-            audioToggle.textContent = '🔇';
-            isAudioOn = false;
-        } else {
-            heroVideo.muted = false;
-            audioToggle.textContent = '🔊';
-            isAudioOn = true;
-        }
+    if (audioToggle && heroVideo) audioToggle.addEventListener('click', () => {
+        isAudioOn = !isAudioOn;
+        heroVideo.muted = !isAudioOn;
+        audioToggle.setAttribute('aria-pressed', isAudioOn ? 'true' : 'false');
     });
 
     // Scroll-Triggered Animations
