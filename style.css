@@ -154,13 +154,21 @@ body:not(:has(.hero)) {
 .logo img {
     height: 100px;
     width: auto;
+    background: none;
+    border: 0;
+    padding: 0;
     border-radius: 0;
+    box-shadow: none;
     flex: none;
+}
+
+body:has(.hero) .navbar:not(.is-scrolled) .logo img {
+    filter: brightness(0) invert(1);
 }
 
 .logo-tagline {
     font-family: var(--font-body);
-    font-size: 13px;
+    font-size: 26px;
     font-weight: 600;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -220,7 +228,7 @@ body:has(.hero) .navbar:not(.is-scrolled) :focus-visible,
     }
 
     .logo-tagline {
-        font-size: 10px;
+        font-size: 20px;
         letter-spacing: 0.12em;
     }
 
@@ -273,7 +281,7 @@ body:has(.hero) .navbar:not(.is-scrolled) :focus-visible,
     }
 
     .logo-tagline {
-        font-size: 8.5px;
+        font-size: 15px;
         letter-spacing: 0.06em;
     }
 }
@@ -314,15 +322,17 @@ body:has(.hero) .navbar:not(.is-scrolled) :focus-visible,
     font-size: 22px;
     min-width: 320px;
     min-height: 64px;
+    width: min(100%, 480px);
     padding: 18px 40px;
 }
 
-.contact .btn,
+.contact .btn:not(.btn-xl),
 .contact .btn-large {
     font-size: 16px;
     font-weight: 600;
     min-height: 0;
     min-width: 0;
+    width: auto;
     padding: 14px 28px;
 }
 
@@ -408,7 +418,18 @@ body:has(.hero) .navbar:not(.is-scrolled) :focus-visible,
     font-size: 40px;
     max-width: 14em;
     margin: 0 auto 28px;
-    text-wrap: balance;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hero-line {
+    display: block;
+    white-space: nowrap;
+}
+
+.hero-line-wrap {
+    white-space: normal;
 }
 
 .hero-content h1::before {
@@ -558,17 +579,51 @@ body:has(.hero) .navbar:not(.is-scrolled) :focus-visible,
     .about {
         padding: 64px 20px;
     }
+
+    .experience {
+        --side-pad: 20px;
+    }
 }
 
-/* Experiences tiles */
+/* Cream block between the hero and Experiences */
+.ease-block h2,
+.ease-block p {
+    max-width: 720px;
+}
+
+.ease-block h2 {
+    margin-bottom: 24px;
+    font-size: clamp(17px, 4.4vw, 36px);
+}
+
+.ease-block p {
+    font-size: 20px;
+    margin-top: 0;
+}
+
+/* Experiences tiles: five equal columns, fluid like the original fixed-height tiles */
+.experience {
+    --side-pad: 24px;
+}
+
+@media (max-width: 768px) {
+    .experience {
+        --side-pad: 20px;
+    }
+}
+
 .events-crafted {
-    margin: 0 auto;
-    max-width: 1200px;
+    width: min(1400px, calc(100vw - 32px));
+    margin-top: 0;
+    margin-bottom: 0;
+    margin-left: max(calc(16px - var(--side-pad)), calc((100% - 1400px) / 2));
+    margin-right: 0;
 }
 
 .events-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 16px;
     margin-top: 8px;
 }
@@ -578,9 +633,24 @@ body:has(.hero) .navbar:not(.is-scrolled) :focus-visible,
     display: block;
     overflow: hidden;
     border-radius: 4px;
+    width: calc((100% - 64px) / 5);
     height: 260px;
+    flex: none;
     color: var(--sand);
     text-decoration: none;
+    container-type: inline-size;
+}
+
+@media (max-width: 899px) {
+    .event-tile {
+        width: calc((100% - 32px) / 3);
+    }
+}
+
+@media (max-width: 599px) {
+    .event-tile {
+        width: calc((100% - 16px) / 2);
+    }
 }
 
 .event-tile img {
@@ -612,12 +682,12 @@ body:has(.hero) .navbar:not(.is-scrolled) :focus-visible,
     right: 0;
     bottom: 0;
     z-index: 1;
-    padding: 20px 14px;
+    padding: 16px 10px;
     background: transparent;
     color: var(--sand);
     font-family: var(--font-display);
     font-weight: 400;
-    font-size: 22px;
+    font-size: clamp(13px, 11cqi, 26px);
     line-height: 1.25;
     text-align: center;
 }
@@ -678,7 +748,7 @@ body:has(.hero) .navbar:not(.is-scrolled) :focus-visible,
     font-weight: 700;
     font-size: 18px;
     line-height: 1.4;
-    margin: 24px auto 0;
+    margin: 49px auto 0;
     max-width: 680px;
 }
 
@@ -1158,9 +1228,9 @@ body:has(.hero) .navbar:not(.is-scrolled) :focus-visible,
     color: var(--cream);
 }
 
-/* Gallery */
+/* Gallery: orientation groups, equal tiles, centred short rows */
 .gallery-container {
-    max-width: 1120px;
+    max-width: 1200px;
     margin: 0 auto;
     height: auto;
     overflow: visible;
@@ -1168,9 +1238,20 @@ body:has(.hero) .navbar:not(.is-scrolled) :focus-visible,
 }
 
 .gallery-grid {
-    display: grid;
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
     gap: 16px;
+}
+
+.gallery-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+}
+
+.gallery-group .gallery-item {
+    width: calc((100% - 32px) / 3);
 }
 
 .gallery-item {
@@ -1179,6 +1260,7 @@ body:has(.hero) .navbar:not(.is-scrolled) :focus-visible,
     overflow: visible;
     border-radius: 0;
     break-inside: auto;
+    flex: none;
 }
 
 .gallery-item img {
@@ -1186,6 +1268,20 @@ body:has(.hero) .navbar:not(.is-scrolled) :focus-visible,
     height: auto;
     display: block;
     border-radius: 4px;
+    object-fit: cover;
+    object-position: center 35%;
+}
+
+.gallery-group-landscape img {
+    aspect-ratio: 3 / 2;
+}
+
+.gallery-group-portrait img {
+    aspect-ratio: 4 / 5;
+}
+
+.gallery-group-square img {
+    aspect-ratio: 1 / 1;
 }
 
 .gallery-item:hover img {
@@ -1211,15 +1307,20 @@ body:has(.hero) .navbar:not(.is-scrolled) :focus-visible,
     opacity: 0;
 }
 
-@media (min-width: 768px) {
-    .gallery-grid {
-        grid-template-columns: 1fr 1fr;
+@media (max-width: 1099px) {
+    .gallery-group .gallery-item {
+        width: calc((100% - 16px) / 2);
     }
 }
 
-@media (min-width: 1100px) {
-    .gallery-grid {
-        grid-template-columns: 1fr 1fr 1fr;
+@media (max-width: 767px) {
+    .gallery-group-landscape .gallery-item {
+        width: 100%;
+    }
+
+    .gallery-group-portrait .gallery-item,
+    .gallery-group-square .gallery-item {
+        width: calc((100% - 16px) / 2);
     }
 }
 
@@ -1513,6 +1614,10 @@ body:has(.hero) .navbar:not(.is-scrolled) :focus-visible,
     font-size: 14px;
     color: var(--ink-soft);
     margin: 0 auto;
+}
+
+.footer > p:first-of-type {
+    font-size: 17.5px;
 }
 
 /* Lightbox, kept on palette */
