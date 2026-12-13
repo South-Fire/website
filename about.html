@@ -141,7 +141,8 @@
         const nav = document.querySelector('.navbar');
         const headerHeight = nav ? nav.offsetHeight : 0;
         document.documentElement.style.setProperty('--header-height', headerHeight + 'px');
-        const offset = headerHeight + 24;
+        const wide = window.matchMedia('(min-width: 901px)').matches;
+        const offset = (wide && el.id === 'contact') ? 114 : headerHeight + 24;
         let top = el.getBoundingClientRect().top + window.scrollY - offset;
         if (el.id === 'contact') {
             const available = window.innerHeight - offset;
@@ -157,6 +158,7 @@
         if (!nav) return;
         const overHero = !!document.querySelector('.hero') && window.scrollY < 40;
         nav.classList.toggle('is-scrolled', !overHero);
+        nav.classList.toggle('is-compact', window.scrollY > 40);
         document.documentElement.style.setProperty('--header-height', nav.offsetHeight + 'px');
     }
 

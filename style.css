@@ -97,6 +97,13 @@ textarea:focus-visible,
     scroll-margin-top: var(--scroll-offset);
 }
 
+@media (min-width: 901px) {
+    #contact,
+    #fire-club {
+        scroll-margin-top: 114px;
+    }
+}
+
 section[id] {
     scroll-margin-top: var(--scroll-offset);
 }
@@ -130,6 +137,23 @@ section[id] {
     background: transparent;
     color: var(--sand);
     border-bottom: 1px solid transparent;
+    transition: height 0.25s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+@media (min-width: 901px) {
+    .navbar.is-compact {
+        height: 90px;
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+
+    .navbar.is-compact .logo img {
+        height: 75px;
+    }
+
+    .navbar.is-compact .logo-tagline {
+        font-size: 19.5px;
+    }
 }
 
 .navbar.is-scrolled,
@@ -160,6 +184,11 @@ body:not(:has(.hero)) {
     border-radius: 0;
     box-shadow: none;
     flex: none;
+    transition: height 0.25s ease;
+}
+
+.logo-tagline {
+    transition: font-size 0.25s ease;
 }
 
 body:has(.hero) .navbar:not(.is-scrolled) .logo img {
@@ -267,6 +296,16 @@ body:has(.hero) .navbar:not(.is-scrolled) :focus-visible,
     .nav-menu a {
         margin: 10px 0;
         font-size: 17px;
+    }
+}
+
+@media (min-width: 901px) and (max-width: 1100px) {
+    .navbar.is-compact .logo img {
+        height: 45px;
+    }
+
+    .navbar.is-compact .logo-tagline {
+        font-size: 15px;
     }
 }
 
@@ -601,6 +640,74 @@ body:has(.hero) .navbar:not(.is-scrolled) :focus-visible,
     margin-top: 0;
 }
 
+.as-seen {
+    margin-top: 96px;
+    container-type: inline-size;
+}
+
+.ease-block .as-seen-label {
+    font-family: var(--font-body);
+    font-size: clamp(17px, 4.4vw, 36px);
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    line-height: 1.4;
+    margin: 0 0 20px;
+}
+
+.as-seen-logos {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: 56px;
+}
+
+.as-seen-logos a {
+    flex: none;
+    line-height: 0;
+}
+
+.as-seen-logos img {
+    width: auto;
+    max-width: none;
+    height: auto;
+    opacity: 0.7;
+    display: block;
+    flex-shrink: 0;
+}
+
+.as-seen-logos .logo-edible,
+.as-seen-logos .logo-goodlife {
+    height: min(88px, calc((100cqi - 112px) * 0.135415));
+}
+
+.as-seen-logos .logo-yam {
+    height: min(80px, calc((100cqi - 112px) * 0.123105));
+}
+
+@media (max-width: 768px) {
+    .as-seen {
+        margin-top: 64px;
+    }
+}
+
+@media (max-width: 600px) {
+    .as-seen-logos {
+        gap: 24px;
+    }
+
+    .as-seen-logos .logo-edible,
+    .as-seen-logos .logo-goodlife {
+        height: min(68px, calc((100cqi - 48px) * 0.136527));
+    }
+
+    .as-seen-logos .logo-yam {
+        height: min(60px, calc((100cqi - 48px) * 0.120465));
+    }
+}
+
 /* Experiences tiles: five equal columns, fluid like the original fixed-height tiles */
 .experience {
     --side-pad: 24px;
@@ -665,7 +772,7 @@ body:has(.hero) .navbar:not(.is-scrolled) :focus-visible,
     content: "";
     position: absolute;
     inset: 0;
-    background: rgba(33, 28, 24, 0.45);
+    background: linear-gradient(to top, rgba(33, 28, 24, 0.65) 0%, rgba(33, 28, 24, 0) 62%);
 }
 
 .event-tile:hover {
@@ -673,7 +780,7 @@ body:has(.hero) .navbar:not(.is-scrolled) :focus-visible,
 }
 
 .event-tile:hover::after {
-    background: rgba(33, 28, 24, 0.35);
+    background: linear-gradient(to top, rgba(33, 28, 24, 0.5) 0%, rgba(33, 28, 24, 0) 58%);
 }
 
 .tile-title {
@@ -999,6 +1106,7 @@ body:has(.hero) .navbar:not(.is-scrolled) :focus-visible,
 
 .carousel-slides {
     display: flex;
+    align-items: stretch;
     transition: transform 0.5s ease;
 }
 
@@ -1006,6 +1114,10 @@ body:has(.hero) .navbar:not(.is-scrolled) :focus-visible,
     min-width: 100%;
     padding: 12px 64px 8px;
     box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
 }
 
 .carousel-slide blockquote {
@@ -1532,6 +1644,10 @@ body:has(.hero) .navbar:not(.is-scrolled) :focus-visible,
     padding: 0;
 }
 
+.contact form .btn-xl {
+    align-self: center;
+}
+
 .contact p {
     margin-bottom: 20px;
 }
@@ -1641,6 +1757,12 @@ body:has(.hero) .navbar:not(.is-scrolled) :focus-visible,
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
+    }
+
+    .navbar,
+    .logo img,
+    .logo-tagline {
+        transition: none;
     }
 
     .scroll-indicator {
