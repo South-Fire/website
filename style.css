@@ -641,12 +641,13 @@ body:has(.hero) .navbar:not(.is-scrolled) :focus-visible,
 }
 
 .as-seen {
-    margin-top: 48px;
+    margin-top: 96px;
+    container-type: inline-size;
 }
 
 .ease-block .as-seen-label {
     font-family: var(--font-body);
-    font-size: 13px;
+    font-size: clamp(17px, 4.4vw, 36px);
     font-weight: 600;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -671,17 +672,25 @@ body:has(.hero) .navbar:not(.is-scrolled) :focus-visible,
 .as-seen-logos img {
     width: auto;
     max-width: none;
+    height: auto;
     opacity: 0.7;
     display: block;
+    flex-shrink: 0;
 }
 
 .as-seen-logos .logo-edible,
 .as-seen-logos .logo-goodlife {
-    height: 44px;
+    height: min(88px, calc((100cqi - 112px) * 0.135415));
 }
 
 .as-seen-logos .logo-yam {
-    height: 40px;
+    height: min(80px, calc((100cqi - 112px) * 0.123105));
+}
+
+@media (max-width: 768px) {
+    .as-seen {
+        margin-top: 64px;
+    }
 }
 
 @media (max-width: 600px) {
@@ -691,11 +700,11 @@ body:has(.hero) .navbar:not(.is-scrolled) :focus-visible,
 
     .as-seen-logos .logo-edible,
     .as-seen-logos .logo-goodlife {
-        height: 34px;
+        height: min(68px, calc((100cqi - 48px) * 0.136527));
     }
 
     .as-seen-logos .logo-yam {
-        height: 30px;
+        height: min(60px, calc((100cqi - 48px) * 0.120465));
     }
 }
 
