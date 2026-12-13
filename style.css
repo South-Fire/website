@@ -640,20 +640,32 @@ body:has(.hero) .navbar:not(.is-scrolled) :focus-visible,
     margin-top: 0;
 }
 
+.ease-block {
+    padding-bottom: 0;
+}
+
+.ease-block + .experience {
+    padding-top: 96px;
+}
+
 .as-seen {
-    margin-top: 96px;
+    margin-top: 64px;
     container-type: inline-size;
 }
 
 .ease-block .as-seen-label {
     font-family: var(--font-body);
-    font-size: clamp(17px, 4.4vw, 36px);
+    font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--ink-soft);
-    line-height: 1.4;
-    margin: 0 0 20px;
+    line-height: 1.2;
+    text-align: center;
+    max-width: none;
+    width: 100%;
+    margin: 0 0 40px;
+    padding-left: 0.1em;
 }
 
 .as-seen-logos {
@@ -688,8 +700,16 @@ body:has(.hero) .navbar:not(.is-scrolled) :focus-visible,
 }
 
 @media (max-width: 768px) {
+    .ease-block + .experience {
+        padding-top: 64px;
+    }
+
     .as-seen {
-        margin-top: 64px;
+        margin-top: 44px;
+    }
+
+    .ease-block .as-seen-label {
+        margin-bottom: 32px;
     }
 }
 
@@ -853,7 +873,7 @@ body:has(.hero) .navbar:not(.is-scrolled) :focus-visible,
     color: var(--red);
     font-family: var(--font-body);
     font-weight: 700;
-    font-size: 18px;
+    font-size: 21px;
     line-height: 1.4;
     margin: 49px auto 0;
     max-width: 680px;
