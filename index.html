@@ -105,6 +105,20 @@
     <section class="section ease-block">
         <h2>Planning an event takes a lot of decisions.<br>The food should be the easy one.</h2>
         <p>We bring the fire, cook everything on site, so you can enjoy your day.</p>
+        <div class="as-seen">
+            <p class="as-seen-label">As seen in</p>
+            <div class="as-seen-logos">
+                <a href="https://ediblevancouverisland.ediblecommunities.com/eat/crafted-with-fire/" target="_blank" rel="noopener noreferrer">
+                    <img class="logo-edible" src="./images/edible-logo.png" alt="Edible Vancouver Island" width="238" height="88">
+                </a>
+                <a href="https://www.yammagazine.com/south-fire-asado-experience/" target="_blank" rel="noopener noreferrer">
+                    <img class="logo-yam" src="./images/yam-logo.png" alt="YAM Magazine" width="308" height="137">
+                </a>
+                <a href="https://goodlifevancouver.com/the-sunday-edit-still-thinking-about-that-lamb/" target="_blank" rel="noopener noreferrer">
+                    <img class="logo-goodlife" src="./images/goodlife-logo.png" alt="Good Life Vancouver" width="319" height="121">
+                </a>
+            </div>
+        </div>
     </section>
 
     <!-- Updated Experiences Section -->
@@ -135,6 +149,71 @@
                 </a>
             </div>
         </div>
+    </section>
+
+    <!-- Testimonials Carousel Section -->
+    <section id="testimonials" class="section testimonials">
+        <h2>What Our Guests Say</h2>
+        <div class="carousel-container">
+            <div class="carousel-slides" id="carouselSlides">
+                <!-- Testimonial 1 -->
+                <div class="carousel-slide">
+                    <blockquote>
+                        "South Fire were very professional, arrived on time, served an absolutely outstanding multi course meal that many of us agreed was one of the best dining experiences we had ever had. We didn’t have to lift a finger and were able to spend the entire evening focussed on our guests. We highly recommend them!"
+                    </blockquote>
+                    <cite>— Sheila G.</cite>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="carousel-slide">
+                    <blockquote>
+                        "We have been lucky enough to attend several South Fire events and they have all been incredible. The food, service, presentation and attention to detail are always top notch and they are very accommodating to any dietary restrictions. Emily and Matias are amazing chefs and we always look forward to enjoying their amazing food and creations."
+                    </blockquote>
+                    <cite>— Kylyn A.</cite>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="carousel-slide">
+                    <blockquote>
+                        "South Fire was an absolute dream to work with! From our initial inquiry to the day of the event, everything was seamless. Not only was their fire cooking set-up stunning, but the food tasted even better!! We still talk about how amazing this day was and would absolutely hire South Fire again."
+                    </blockquote>
+                    <cite>— Taylor T.</cite>
+                </div>
+
+                <!-- Testimonial 4 -->
+                <div class="carousel-slide">
+                    <blockquote>
+                        "We used South Fire for our wedding and it was perfect! Emily and Matias went above and beyond our expectations. The food was exceptional and the staff amazing. We highly recommend South Fire for any event."
+                    </blockquote>
+                    <cite>— Micki D.</cite>
+                </div>
+
+                <!-- Testimonial 5 -->
+                <div class="carousel-slide">
+                    <blockquote>
+                        "Emily and Matias are spectacular chefs and hosts! I have had the privilege over the last 6 years to have enjoyed their events - I have also booked them for private, in home dinners, multiple times. You must go and find out for yourself!!"
+                    </blockquote>
+                    <cite>— Cara S.</cite>
+                </div>
+
+                <!-- Testimonial 6 -->
+                <div class="carousel-slide">
+                    <blockquote>
+                        "Emily and Matias provide an amazing experience. Meat smoked over a custom made iron fireplace, oysters topped in the shell with tallow heated in a cloud of smoke; delicious vegetarian and vegan options for those not into meat or fish. Great set up and everything removed as if the event had not occurred. Nothing left but great memories."
+                    </blockquote>
+                    <cite>— Will H.</cite>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="carousel-controls">
+                <button class="carousel-btn" id="prevBtn" aria-label="Previous testimonial">❮</button>
+                <button class="carousel-btn" id="nextBtn" aria-label="Next testimonial">❯</button>
+            </div>
+        </div>
+
+        <!-- Dots -->
+        <div class="carousel-dots" id="carouselDots"></div>
     </section>
 
     <section class="section how-to-book">
@@ -198,6 +277,7 @@
 
     <!--Zoho Campaigns Web-Optin Form's Header Code Ends Here--><!--Zoho Campaigns Web-Optin Form Starts Here-->
 
+    <div id="fire-club">
     <div id="sf3ze82a631c4f12918c3284049dac8493136ef43da25d243013f2269675e7757cbf" data-type="signupform"
         style="opacity: 1; max-width: 1200px; margin: 0 auto 4rem;">
         <div id="customForm">
@@ -207,7 +287,7 @@
                 <div>
                     <div style="font-size: 18px; font-family: Arial; font-weight: bold; color: rgb(255, 255, 255); text-align: center; padding: 20px 15px 10px; width: 100%; display: block; box-sizing: border-box; border-color: rgb(155, 21, 21)"
                         id="SIGNUP_HEADING">Join our FIRE CLUB
-                        <br>Sign up to our newsletter for first access to events &amp; updates
+                        <br>Sign up to our newsletter for first access to special events, updates, recipes and more
                     </div>
                     <div style="position:relative;">
                         <div id="Zc_SignupSuccess"
@@ -286,6 +366,7 @@
         <img loading="lazy" src="https://oyzlzxn-zngp.maillist-manage.com/images/spacer.gif" id="refImage"
             onload="referenceSetter(this)" style="display:none;">
     </div>
+    </div>
     <input type="hidden" id="signupFormType" value="QuickForm_Horizontal">
     <div id="zcOptinOverLay" oncontextmenu="return false"
         style="display:none;text-align: center; background-color: rgb(0, 0, 0); opacity: 0.5; z-index: 100; position: fixed; width: 100%; top: 0px; left: 0px; height: 988px;">
@@ -299,71 +380,6 @@
     </div>
 
     <!--Zoho Campaigns Web-Optin Form Ends Here-->
-
-    <!-- Testimonials Carousel Section -->
-    <section id="testimonials" class="section testimonials">
-        <h2>What Our Guests Say</h2>
-        <div class="carousel-container">
-            <div class="carousel-slides" id="carouselSlides">
-                <!-- Testimonial 1 -->
-                <div class="carousel-slide">
-                    <blockquote>
-                        "We hired South Fire to cater a meal in our home so we could thank several people who had helped us with our renovation. South Fire were very professional, arrived on time, served an absolutely outstanding multi course meal that many of us agreed was one of the best dining experiences we had ever had. We didn’t have to lift a finger and were able to spend the entire evening focussed on our guests. We highly recommend them!"
-                    </blockquote>
-                    <cite>— Sheila G.</cite>
-                </div>
-
-                <!-- Testimonial 2 -->
-                <div class="carousel-slide">
-                    <blockquote>
-                        "We have been lucky enough to attend several South Fire events and they have all been incredible. The food, service, presentation and attention to detail are always top notch and they are very accommodating to any dietary restrictions. Emily and Matias are amazing chefs and we always look forward to enjoying their amazing food and creations."
-                    </blockquote>
-                    <cite>— Kylyn A.</cite>
-                </div>
-
-                <!-- Testimonial 3 -->
-                <div class="carousel-slide">
-                    <blockquote>
-                        "South Fire was an absolute dream to work with! From our initial inquiry to the day of the event, everything was seamless. We hired South Fire for their Asado Experience to celebrate a special occasion for our family. Not only was their fire cooking set-up stunning, but the food tasted even better!! Tender meats, flavourful vegetable sides all with a nice smoky touch. The curry prawns were insanely delicious! We still talk about how amazing this day was and would absolutely hire South Fire again."
-                    </blockquote>
-                    <cite>— Taylor T.</cite>
-                </div>
-
-                <!-- Testimonial 4 -->
-                <div class="carousel-slide">
-                    <blockquote>
-                        "We used South Fire for our wedding and it was perfect! Emily and Matias went above and beyond our expectations. The food was exceptional and the staff amazing. We highly recommend South Fire for any event."
-                    </blockquote>
-                    <cite>— Micki D.</cite>
-                </div>
-
-                <!-- Testimonial 5 -->
-                <div class="carousel-slide">
-                    <blockquote>
-                        "Emily and Matias are spectacular chefs and hosts! I have had the privilege over the last 6 years to have enjoyed their events - I have also booked them for private, in home dinners, multiple times. They are a dynamic duo who translate their passion for hospitality through the experience they provide. You must go and find out for yourself!!"
-                    </blockquote>
-                    <cite>— Cara S.</cite>
-                </div>
-
-                <!-- Testimonial 6 -->
-                <div class="carousel-slide">
-                    <blockquote>
-                        "Emily and Matias provide an amazing experience. Meat smoked over a custom made iron fireplace, oysters topped in the shell with tallow heated in a cloud of smoke; delicious vegetarian and vegan options for those not into meat or fish. Great set up and everything removed as if the event had not occurred. Nothing left but great memories."
-                    </blockquote>
-                    <cite>— Will H.</cite>
-                </div>
-            </div>
-
-            <!-- Controls -->
-            <div class="carousel-controls">
-                <button class="carousel-btn" id="prevBtn" aria-label="Previous testimonial">❮</button>
-                <button class="carousel-btn" id="nextBtn" aria-label="Next testimonial">❯</button>
-            </div>
-        </div>
-
-        <!-- Dots -->
-        <div class="carousel-dots" id="carouselDots"></div>
-    </section>
 
     <!-- Enhanced Events Section -->
     <section id="events" class="section events">
@@ -381,7 +397,7 @@
                         Argentinian style. Bold flavours, limited quantities.</p>
                     <p><strong>February 2027 date TBC at 820 Yates Street</strong></p>
                     <p>Email <a href="mailto:info@southfire.ca" class="link">info@southfire.ca</a> for more details.</p>
-                    <a class="btn" href="#contact">Stay Updated</a>
+                    <a class="btn" href="#fire-club">Stay Updated</a>
                 </div>
             </div>
         </div>
@@ -580,10 +596,18 @@
             if (el.classList && el.classList.contains('section')) {
                 el.classList.add('visible');
             }
+            const motion = behavior || (reduceMotion ? 'auto' : 'smooth');
+            if (el.id === 'fire-club') {
+                const rect = el.getBoundingClientRect();
+                const top = window.scrollY + rect.top - (window.innerHeight - rect.height) / 2;
+                window.scrollTo({ top: Math.max(0, top), behavior: motion });
+                return;
+            }
             const nav = document.querySelector('.navbar');
             const headerHeight = nav ? nav.offsetHeight : 0;
             document.documentElement.style.setProperty('--header-height', headerHeight + 'px');
-            const offset = headerHeight + 24;
+            const wide = window.matchMedia('(min-width: 901px)').matches;
+            const offset = (wide && el.id === 'contact') ? 114 : headerHeight + 24;
             let top = pageTop(el) - offset;
             if (el.id === 'contact') {
                 const available = window.innerHeight - offset;
@@ -591,7 +615,6 @@
                     top -= (available - el.offsetHeight) / 2;
                 }
             }
-            const motion = behavior || (reduceMotion ? 'auto' : 'smooth');
             window.scrollTo({ top: Math.max(0, top), behavior: motion });
         }
 
@@ -600,6 +623,7 @@
             if (!nav) return;
             const overHero = !!document.querySelector('.hero') && window.scrollY < 40;
             nav.classList.toggle('is-scrolled', !overHero);
+            nav.classList.toggle('is-compact', window.scrollY > 40);
             document.documentElement.style.setProperty('--header-height', nav.offsetHeight + 'px');
         }
 
