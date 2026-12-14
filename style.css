@@ -198,7 +198,7 @@ body:has(.hero) .navbar:not(.is-scrolled) .logo img {
 .logo-tagline {
     font-family: var(--font-body);
     font-size: 26px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.2em;
     text-transform: uppercase;
     line-height: 1.2;
@@ -359,9 +359,9 @@ body:has(.hero) .navbar:not(.is-scrolled) :focus-visible,
 .btn-xl {
     font-weight: 700;
     font-size: 22px;
-    min-width: 320px;
+    min-width: 300px;
     min-height: 64px;
-    width: min(100%, 480px);
+    width: 300px;
     padding: 18px 40px;
 }
 
@@ -656,7 +656,7 @@ body:has(.hero) .navbar:not(.is-scrolled) :focus-visible,
 .ease-block .as-seen-label {
     font-family: var(--font-body);
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--ink-soft);
@@ -861,7 +861,7 @@ body:has(.hero) .navbar:not(.is-scrolled) :focus-visible,
 
 .booking-steps p {
     font-family: var(--font-body);
-    font-weight: 600;
+    font-weight: 500;
     font-size: 18px;
     line-height: 1.35;
     color: var(--ink);
@@ -872,7 +872,7 @@ body:has(.hero) .navbar:not(.is-scrolled) :focus-visible,
 .booking-tagline {
     color: var(--red);
     font-family: var(--font-body);
-    font-weight: 700;
+    font-weight: 500;
     font-size: 21px;
     line-height: 1.4;
     margin: 49px auto 0;
@@ -880,8 +880,8 @@ body:has(.hero) .navbar:not(.is-scrolled) :focus-visible,
 }
 
 .how-to-book .btn-xl {
-    width: min(100%, 480px);
-    min-width: 320px;
+    width: 300px;
+    min-width: 300px;
 }
 
 @media (max-width: 768px) {
