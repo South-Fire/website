@@ -1819,3 +1819,305 @@ body:has(.hero) .navbar:not(.is-scrolled) :focus-visible,
         gap: 12px;
     }
 }
+
+/* Experiences page: blocks below Dining Experience */
+.exp-page .dining-experience {
+    margin-bottom: 0;
+}
+
+.exp-page .dining-experience .btn-xl {
+    margin-bottom: 0;
+}
+
+.exp-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 72px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1200px;
+    min-width: 0;
+    margin: 72px auto 64px;
+    padding-left: max(0px, calc(32px - var(--side-pad)));
+    padding-right: max(0px, calc(32px - var(--side-pad)));
+}
+
+.exp-flow > .exp-block {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.exp-photos {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.exp-photo-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 63.5fr) minmax(0, 36fr);
+    gap: 8px;
+    align-items: start;
+    min-width: 0;
+}
+
+.exp-photo {
+    min-width: 0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.exp-photo img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+    object-position: center 30%;
+}
+
+/* 144/127 matches a 36fr column to a 63.5fr column at 2:1, so both photos share one height. */
+.exp-photo-wide img {
+    aspect-ratio: 2 / 1;
+}
+
+.exp-photo-small img {
+    aspect-ratio: 144 / 127;
+}
+
+.exp-photo-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    min-width: 0;
+    width: 100%;
+}
+
+.exp-photo-strip img {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 15 / 16;
+    object-fit: cover;
+    object-position: center 30%;
+    border-radius: 4px;
+}
+
+.exp-flow .exp-credit {
+    max-width: none;
+    margin: 8px 0 0;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    font-style: normal;
+    letter-spacing: normal;
+    text-transform: none;
+    text-align: right;
+    line-height: 1.4;
+    color: var(--ink-soft);
+}
+
+.exp-flow .exp-intro {
+    max-width: 720px;
+    margin: 0 auto;
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.6;
+    text-align: center;
+    color: var(--ink);
+}
+
+.exp-columns,
+.exp-menu-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 64px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+}
+
+.exp-columns {
+    margin-top: 40px;
+}
+
+.exp-menu-columns {
+    margin-top: 8px;
+}
+
+@media (min-width: 769px) {
+    .exp-menu-columns {
+        gap: 96px;
+    }
+}
+
+.exp-columns h3,
+.exp-menu h3 {
+    font-weight: 400;
+    text-align: left;
+    color: var(--ink);
+}
+
+.exp-columns h3 {
+    font-size: 24px;
+    line-height: 1.25;
+    margin: 0 0 16px;
+}
+
+.exp-flow .exp-columns p {
+    max-width: none;
+    margin: 0 0 16px;
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.6;
+    text-align: left;
+    color: var(--ink);
+}
+
+.exp-flow .exp-columns p:last-child {
+    margin-bottom: 0;
+}
+
+.exp-flow .exp-note {
+    max-width: 720px;
+    margin: 36px auto 0;
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.6;
+    text-align: center;
+    color: var(--ink-soft);
+}
+
+.exp-pricing {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 28px 32px 24px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    text-align: center;
+}
+
+.exp-pricing h2 {
+    font-size: 24px;
+    font-weight: 400;
+    margin: 0 0 12px;
+}
+
+.exp-flow .exp-price {
+    max-width: none;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: var(--ink);
+}
+
+.exp-flow .exp-price-note {
+    max-width: none;
+    margin: 12px 0 0;
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--ink-soft);
+}
+
+.exp-menu h3 {
+    font-size: 28px;
+    line-height: 1.2;
+    margin: 0 0 28px;
+}
+
+.exp-flow .exp-label {
+    max-width: none;
+    margin: 28px 0 16px;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-align: left;
+    line-height: 1.4;
+    color: var(--red);
+}
+
+.exp-menu h3 + .exp-label {
+    margin-top: 0;
+}
+
+.exp-label + .exp-label {
+    margin-top: 16px;
+}
+
+.exp-dish {
+    margin-top: 20px;
+}
+
+.exp-label + .exp-dish {
+    margin-top: 0;
+}
+
+.exp-dish h4 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--ink);
+}
+
+.exp-flow .exp-dish p {
+    max-width: none;
+    margin: 4px 0 0;
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    text-align: left;
+    color: var(--ink-soft);
+}
+
+.exp-book .btn-xl {
+    margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+    .exp-flow {
+        gap: 48px;
+        margin-top: 48px;
+        padding-left: max(0px, calc(16px - var(--side-pad)));
+        padding-right: max(0px, calc(16px - var(--side-pad)));
+    }
+
+    .exp-photo-pair,
+    .exp-photo-strip,
+    .exp-columns,
+    .exp-menu-columns {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .exp-photo-small img {
+        aspect-ratio: 654 / 570;
+    }
+
+    .exp-columns,
+    .exp-menu-columns {
+        gap: 48px;
+    }
+
+    .exp-pricing {
+        padding: 22px 20px 20px;
+    }
+}
