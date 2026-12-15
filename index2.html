@@ -473,7 +473,8 @@
     retina_detect: true
   });
 
-  // Scroll-Triggered Animations
+  // Scroll-Triggered Animations. Sections start visible. Only those
+  // still below the fold are hidden, and any on-screen pixel reveals them.
   const sections = document.querySelectorAll('.section');
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -481,9 +482,16 @@
         entry.target.classList.add('visible');
       }
     });
-  }, { threshold: 0.1 });
+  }, { threshold: 0 });
 
   sections.forEach(section => {
+    const rect = section.getBoundingClientRect();
+    const onScreen = rect.bottom > 0 && rect.top < window.innerHeight;
+    if (!reduceMotion && !onScreen) {
+      section.classList.add('is-pending');
+    } else {
+      section.classList.add('visible');
+    }
     observer.observe(section);
   });
 
