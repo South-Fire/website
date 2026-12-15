@@ -582,9 +582,17 @@ body:has(.hero) .navbar:not(.is-scrolled) :focus-visible,
     text-align: center;
     background: var(--cream);
     color: var(--ink);
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.6s, transform 0.6s;
+}
+
+/* Hidden only after JS marks a section that is still below the fold.
+   A section stays visible with no JavaScript, and a tall section does not
+   have to fill 10% of itself before it can appear. */
+.section.is-pending:not(.visible) {
     opacity: 0;
     transform: translateY(24px);
-    transition: opacity 0.6s, transform 0.6s;
 }
 
 .section.visible {
@@ -1789,7 +1797,8 @@ body:has(.hero) .navbar:not(.is-scrolled) :focus-visible,
         animation: none;
     }
 
-    .section {
+    .section,
+    .section.is-pending:not(.visible) {
         opacity: 1;
         transform: none;
         transition: none;
